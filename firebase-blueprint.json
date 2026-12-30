@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user settings and preferences for Design Your 2027.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nickname": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "theme": {
+          "type": "string",
+          "enum": ["feminine", "cute", "elegant", "luxury", "pastel"]
+        },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "nickname", "theme", "createdAt", "updatedAt"]
+    },
+    "UserPlannerDoc": {
+      "title": "UserPlannerDoc",
+      "description": "Structured per-section planner state synced per authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "section": {
+          "type": "string",
+          "enum": ["dreamboard", "calendar", "manifestation", "goals", "todos", "finance", "wellness", "bloom"]
+        },
+        "payload": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "section", "payload", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private user profile and theme/nickname settings owned strictly by userId."
+    },
+    "/users/{userId}/sections/{sectionId}": {
+      "schema": { "$ref": "UserPlannerDoc" },
+      "description": "User-scoped planner sections (calendar, manifestation, goals, todos, finance, wellness, bloom, dreamboard metadata)."
+    }
+  }
+}

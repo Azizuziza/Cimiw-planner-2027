@@ -1,0 +1,6 @@
+{
+  "name": "Design Your 2027: Dreamboard & Planner",
+  "description": "Dream it. Plan it. Live it. A multi-theme aesthetic dreamboard, 2027 calendar, manifestation studio, daily planner, Indonesian Rupiah finance tracker, and Cimiw AI companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
